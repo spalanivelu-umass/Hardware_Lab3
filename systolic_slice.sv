@@ -12,19 +12,25 @@ module systolic_slice #(
 
   logic signed [DATA_WIDTH-1:0]   x_reg;
   logic signed [2*DATA_WIDTH-1:0] product;
-  logic signed [DATA_WIDTH-1:0]   mac;
+  logic signed [DATA_WIDTH-1:0]   prod_lat;
 
-  assign product  = $signed(x_reg) * $signed(w_in);
-  assign mac   = $signed(y_in) + $signed(product[DATA_WIDTH-1:0]);
-  assign x_out = x_reg;
+  assign product = x_reg * w_in;
+  assign x_out   = x_reg;
+
+  always_latch begin
+    if (!rst_n)
+      prod_lat = 0;
+    else if (!clk)
+      prod_lat = product[DATA_WIDTH-1:0];
+  end
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      x_reg <= 1'b0;
-      y_out <= 1'b0;
+      x_reg <= 0;
+      y_out <= 0;
     end else begin
       x_reg <= x_in;
-      y_out <= mac;
+      y_out <= y_in + prod_lat;
     end
   end
 
