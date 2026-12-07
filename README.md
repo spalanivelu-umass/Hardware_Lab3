@@ -112,7 +112,23 @@ Following the registers through gives the output at cycle k:
 The X indices are 2 apart because X and Y move toward each other. The first output comes out one clock after x(0) goes in, and it takes 5 clocks to get a full 3-tap result.
 
 ---
+### Waveforms
 
+**Test 1 - y_prev = 0**
+
+![Test 1 waveform](images/test1_waveform.png)
+
+**Test 2 - Feedback**
+
+![Test 2 waveform](images/test2_waveform.png)
+
+**Test 3 - Interleaved**
+
+![Test 3 waveform](images/test3_waveform.png)
+
+**Test 4 - Negative values**
+
+![Test 4 waveform](images/test4_waveform.png)
 ## Part (c) - Testbench
 
 The testbench resets the array before each test, sends in one x_in and one y_prev value every clock, and prints y_result just after each rising edge. Tests 1 to 3 are the ones the lab asks for. Test 4 is an extra one with negative numbers.
@@ -369,6 +385,7 @@ create_clock -period 12.000 -name clk [get_ports clk]
 set_input_delay  -clock clk 1.000 [get_ports {rst_n x_in[*] y_prev[*] w1[*] w2[*] w3[*]}]
 set_output_delay -clock clk 1.000 [get_ports {y_result[*]}]
 ```
+![Schematic](images/schematic.png)
 
 ### Utilization
 
