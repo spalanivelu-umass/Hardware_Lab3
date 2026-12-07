@@ -77,6 +77,7 @@ module tb_systolic_array;
     run(10);
 
     $display("Done");
+    $finish;
   end
 
 endmodule
